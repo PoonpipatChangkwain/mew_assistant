@@ -1,0 +1,43 @@
+# --- Secrets / config (NEVER commit real keys, SECURITY-12) ---
+.env
+.env.*
+!.env.example
+
+# --- Mew runtime sandbox (working dir: files, memory, qdrant, traces, logs) ---
+mew_sandbox/
+
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Tests / coverage ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Logs ---
+*.log
+
+# --- Claude Code tooling: keep project config (settings/hooks/agents),
+#     ignore the bulk of installed marketplace skills ---
+.claude/skills/
+.claude/settings.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.bak

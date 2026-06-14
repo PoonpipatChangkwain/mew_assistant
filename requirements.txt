@@ -1,0 +1,25 @@
+# Mew Assistant — dependencies (pinned for supply-chain safety, SECURITY-10).
+# These are the *direct* deps the project imports; pip resolves their transitive
+# deps automatically. For a byte-exact reproduction of the dev environment, see
+# requirements-lock.txt (full `pip freeze`).
+#
+#   python -m venv .venv
+#   .\.venv\Scripts\Activate.ps1
+#   pip install -r requirements.txt
+
+# --- core runtime ---
+ollama==0.4.7          # Ollama Cloud / local brain + bge-m3 embeddings
+openai==2.41.1         # OpenAI-compatible brains (Gemini AI Studio, Alibaba Qwen)
+python-dotenv==1.0.1   # load config from .env
+rich==13.9.4           # CLI rendering (panels, spinners, markdown)
+
+# --- long-term memory (DD-1) ---
+# Mem0 runs fully in-process (bge-m3 on local Ollama + embedded Qdrant). Pulls in
+# qdrant-client automatically. Mew degrades to a JSON store if this is absent, but
+# the semantic upsert / `/memory clean` features need it, so it's required now.
+# NOTE: Mem0's `spacy`/`fastembed` extras are NOT needed — Mew embeds via Ollama
+# and writes with infer=False, so its entity-extraction path is never touched.
+mem0ai==2.0.5
+
+# --- dev / test ---
+pytest==8.3.4
